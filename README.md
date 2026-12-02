@@ -16,6 +16,7 @@ When a roleplay or long-form chat grows past JanitorAI's client-side context lim
 - **Smart Alignment:** Uses multi-anchor window matching to recover truncated prefixes, handle JanitorAI's pinned `"."` greeting placeholder, and cleanly soft-delete old branches on *swipe / regenerate / edit / delete*.
 - **Cache-Friendly by Design:** Preserves verbatim message prefixes and uses **Sticky Block-Aligned FIFO Eviction** so upstream prefix caches (such as DeepSeek Context Caching) stay warm instead of invalidating on every turn.
 - **Flexible Routing & Auth:** Works directly with DeepSeek, OpenAI-compatible endpoints, or in front of your own LLM router (`Janitor -> Shadow -> Router -> Endpoint`).
+- **Local Web Dashboard (`/ui`):** Built-in session inspector with per-chat KPIs (`Active Messages`, `Estimated Tokens`), swipe/branch recovery, JSON export, an interactive **API Key Builder**, **Quick Setup Guide**, and optional **Cloudflared Tunnel** controls—strictly locked to `localhost` (`403 Forbidden` over external tunnels).
 
 ---
 
@@ -80,12 +81,14 @@ bun run dev
 bun run start
 ```
 
-Verify health:
+Verify health and open the local dashboard:
 ```bash
 curl http://localhost:8787/health
 ```
+- **Landing Page:** `http://localhost:8787/`
+- **Local Dashboard UI:** `http://localhost:8787/ui`
 
-*(If JanitorAI is accessed from the browser, expose `http://localhost:8787` over HTTPS using `cloudflared tunnel --url http://localhost:8787` or a reverse proxy like Caddy/Nginx.)*
+*(If JanitorAI is accessed from the browser, expose `http://localhost:8787` over HTTPS using the **Cloudflared Tunnel** tab in `/ui`, `cloudflared tunnel --url http://localhost:8787`, or a reverse proxy like Caddy/Nginx. The `/ui` dashboard and `/api/*` endpoints automatically return `403 Forbidden` when accessed through external tunnel headers.)*
 
 ---
 
@@ -108,6 +111,9 @@ bun run typecheck
 
 # Run unit & integration tests with coverage
 bun run test:coverage
+
+# Run typecheck + full test suite together
+bun run check
 ```
 
 ---
