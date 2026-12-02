@@ -15,6 +15,7 @@ export function createDatabase(dbPath: string): Database {
     CREATE TABLE IF NOT EXISTS sub_sessions (
       id TEXT PRIMARY KEY,
       namespace_hash TEXT NOT NULL,
+      session_label TEXT,
       eviction_start_index INTEGER NOT NULL DEFAULT 0,
       created_at INTEGER NOT NULL,
       updated_at INTEGER NOT NULL
@@ -39,6 +40,14 @@ export function createDatabase(dbPath: string): Database {
     CREATE INDEX IF NOT EXISTS idx_messages_session_active
       ON messages(sub_session_id, is_active, seq_index);
   `)
+
+  // Safe migration for existing databases created before session_label existed
+  const columns = db
+    .query<{ name: string }, []>(`PRAGMA table_info(sub_sessions)`)
+    .all()
+  if (!columns.some((col) => col.name === 'session_label')) {
+    db.exec(`ALTER TABLE sub_sessions ADD COLUMN session_label TEXT;`)
+  }
 
   return db
 }

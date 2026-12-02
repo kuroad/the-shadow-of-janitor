@@ -25,6 +25,7 @@ describe('auth.service - parseAuthHeader', () => {
     const result = parseAuthHeader('Bearer elena-slot1', defaultUpstreamKey)
 
     expect(result.mode).toBe('virtual')
+    expect(result.sessionLabel).toBe('elena-slot1')
     expect(result.upstreamApiKey).toBe(defaultUpstreamKey)
     expect(result.namespaceHash).toHaveLength(64)
     expect(result.namespaceHash).not.toContain('elena-slot1')
@@ -43,6 +44,7 @@ describe('auth.service - parseAuthHeader', () => {
     const result = parseAuthHeader('Bearer elena-slot1::sk-deepseek-user-key', defaultUpstreamKey)
 
     expect(result.mode).toBe('compound')
+    expect(result.sessionLabel).toBe('elena-slot1')
     expect(result.upstreamApiKey).toBe('sk-deepseek-user-key')
     expect(result.namespaceHash).toBe(
       parseAuthHeader('Bearer elena-slot1', defaultUpstreamKey).namespaceHash

@@ -43,7 +43,7 @@ export class ProxyService {
 
     let activeSession = existingSessions.find((s) => s.id === plan.matchedSubSessionId)
     if (!activeSession) {
-      activeSession = this.sessionRepo.create(auth.namespaceHash)
+      activeSession = this.sessionRepo.create(auth.namespaceHash, auth.sessionLabel)
     }
     const subSessionId = activeSession.id
 
@@ -52,7 +52,7 @@ export class ProxyService {
       plan.deactivateFromSeqIndex,
       plan.messagesToAppend
     )
-    this.sessionRepo.touchUpdatedAt(subSessionId)
+    this.sessionRepo.touchUpdatedAt(subSessionId, auth.sessionLabel)
 
     const budgeted = assembleBudgetedContext({
       systemMessages,

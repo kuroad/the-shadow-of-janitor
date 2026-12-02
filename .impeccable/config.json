@@ -1,0 +1,15 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-02T03:40:07.600Z",
+        "reason": "User requested Nous Research visual reference (nousresearch.com ships Mona Sans + Oswald)"
+      }
+    ]
+  }
+}

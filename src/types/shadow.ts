@@ -2,6 +2,7 @@ export type TurnRole = 'user' | 'assistant'
 
 export interface AuthContext {
   readonly namespaceHash: string
+  readonly sessionLabel: string
   readonly upstreamApiKey: string
   readonly mode: 'virtual' | 'compound'
 }
@@ -9,6 +10,7 @@ export interface AuthContext {
 export interface SubSession {
   readonly id: string
   readonly namespaceHash: string
+  readonly sessionLabel: string | null
   readonly evictionStartIndex: number
   readonly createdAt: number
   readonly updatedAt: number

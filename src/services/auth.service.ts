@@ -36,6 +36,7 @@ export function parseAuthHeader(
 
     return {
       namespaceHash: hashNamespace(namespace),
+      sessionLabel: namespace,
       upstreamApiKey,
       mode: 'compound',
     }
@@ -47,6 +48,7 @@ export function parseAuthHeader(
 
   return {
     namespaceHash: hashNamespace(rawToken),
+    sessionLabel: rawToken,
     upstreamApiKey: defaultUpstreamApiKey,
     mode: 'virtual',
   }
